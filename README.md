@@ -99,6 +99,43 @@ salin-shortvideo-marketing/
 
 ---
 
+## salin-eli-ai-ugc · 饿狸 AI UGC 本地商家短视频
+
+把本地商家的真实资料和实拍素材变成可发布的 15 到 20 秒竖屏 UGC 短视频。先过资料与素材门，再走 5 个角度、角色锁脸、产品锚点、首帧、口播字幕分镜、Seedance 逐镜生成、发布包和质检返修。
+
+### 能做什么
+
+- 资料与素材完整性检查，缺失事实进入 `needs_fact_check`，不编价格、销量、功效和评价。
+- 一次生成 5 个角度，每个角度只解决一个问题、只证明一个已确认卖点。
+- 固定原创虚构角色和产品锚点，降低换脸、换装、包装变形和标签改字风险。
+- 输出首帧提示词、口播、逐句字幕、三镜分镜和逐镜视频提示词。
+- 每镜单独验收和返修，默认最多重抽 3 次，并记录单条实扣成本。
+
+### 安装
+
+```bash
+git clone https://github.com/wangsalin/salin-skills.git
+cp -r salin-skills/salin-eli-ai-ugc ~/.claude/skills/
+```
+
+### 结构
+
+```text
+salin-eli-ai-ugc/
+├── SKILL.md
+└── references/
+    ├── product-prompt-pack-v1.md
+    ├── operator-prompt-pack-v1.md
+    └── example-and-intake.md
+```
+
+### 说明
+
+- 当前为 v1，尚未用真实商家素材完成端到端实测。首个商家应先跑 1 条探针，验证锁脸、产品不变形、字幕、合规和单条实扣成本后再批量。
+- AI 人物不得冒充真实顾客或真实测评。中文大字、字幕和封面标题后期叠加，不交给视频模型生成。
+
+---
+
 ### 🗺️ Roadmap
 
 - [ ] 更多 Salin 系列 skills（本仓库持续更新）
